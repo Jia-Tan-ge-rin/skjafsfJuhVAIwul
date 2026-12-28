@@ -5,14 +5,14 @@ import streamlit as st
 
 st.set_page_config(page_title="카페인 & 수면 계산기", page_icon="☕")
 
-# 음료별 1개당 카페인 함량 (mg) - 실제 제품과 다를 수 있는 '예시 값'
+# 음료별 1개당 카페인 함량 (mg)
 BEVERAGE_DATA = {
-    "아메리카노 (1잔)": 150,           # 예시 값
-    "핫식스 / 에너지드링크 (1캔)": 60,  # 예시 값
-    "몬스터 에너지 (1캔)": 100,        # 예시 값
-    "스누피 커피우유 (1팩)": 237,      # 예시 값
-    "콜라 (1캔)": 35,                 # 예시 값
-    "녹차 (1잔)": 30,                 # 예시 값
+    "아메리카노 (1잔)": 150,
+    "핫식스 (1캔)": 80,
+    "몬스터 에너지 (1캔)": 100,
+    "스누피 커피우유 (1팩)": 237,  # 예시 값
+    "콜라 (1캔)": 35,                # 예시 값
+    "녹차 (1잔)": 30,                # 예시 값
 }
 
 # 약물동력학 상수 (문헌 참고치 / '예시 값' 포함)
@@ -41,7 +41,10 @@ if st.session_state.page == 1:
     count = st.number_input("수량 (개/잔)", min_value=1, max_value=20, value=1, step=1)
     drink_time = st.time_input("섭취 시간", value=time(14, 0))
 
-    st.caption("※ 음료별 카페인 함량은 실제 제품과 다를 수 있는 '예시 값'입니다.")
+    st.caption(
+        f"※ 선택한 음료 1개당 카페인 함량: **{BEVERAGE_DATA[drink]} mg** "
+        "(일부 음료는 실제 제품과 다를 수 있는 예시 값입니다.)"
+    )
 
     if st.button("확인", type="primary", use_container_width=True):
         st.session_state.weight = weight
